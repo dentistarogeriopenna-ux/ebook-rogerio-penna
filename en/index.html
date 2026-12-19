@@ -5,14 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinical Skill Alone Doesn't Fill Your Schedule | Ebook by Dr. Rogério Penna</title>
 <meta name="description" content="The 5 Steps of Positioning and Digital Presence for Dentists Building Authority from Scratch. Ebook by Dr. Rogério Penna, 20 years in dentistry.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dr. Rogério Penna">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://ebookrogeriopenna.com.br/en/">
+<meta property="og:title" content="Clinical Skill Alone Doesn't Fill Your Schedule | Ebook by Dr. Rogério Penna">
+<meta property="og:description" content="The 5 Steps of Positioning and Digital Presence for Dentists Building Authority from Scratch. Ebook by Dr. Rogério Penna, 20 years in dentistry.">
+<meta property="og:image" content="https://ebookrogeriopenna.com.br/en/assets/cover-ebook-en.jpg">
+<meta property="og:image:width" content="700">
+<meta property="og:image:height" content="993">
+<meta property="og:image:alt" content="Cover of the ebook Clinical Skill Alone Doesn't Fill Your Schedule">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ebookrogeriopenna.com.br/en/">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e0d10;--bg2:#141216;--card:#17151a;--gold:#c9a86a;--gold2:#e2c48a;--cream:#f3ead7;--text:#e6dfd1;--muted:#b3a992;--line:rgba(201,168,106,.28)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden;background:var(--bg);color:var(--text);font-family:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
 section{padding:64px 0;position:relative}
@@ -63,7 +76,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--gold);font-size:24px;line-height:1}
 details[open] summary:after{content:"–"}
 details p{margin-top:10px;color:#d8cdb8}
-.pages{display:flex;justify-content:center;gap:0;margin:30px 0 6px;position:relative;height:auto}
+.pages{display:flex;justify-content:center;gap:0;margin:30px 0 6px;position:relative;height:auto;overflow:hidden}
 .pages img{width:46%;max-width:260px;border:1px solid rgba(201,168,106,.45);border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.55)}
 .pages img:nth-child(1){transform:rotate(-6deg) translateX(14%)}
 .pages img:nth-child(2){z-index:2;transform:translateY(-10px)}
@@ -390,9 +403,6 @@ src="https://www.facebook.com/tr?id=1337487156833971&ev=PageView&noscript=1"
     var href = link.href || '';
     if (href.indexOf(CHECKOUT) === -1) return;
     forwardUtms(link);
-    if (typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', { value: 27, currency: 'USD' });
-    }
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (link.target && link.target !== '_self') return;
