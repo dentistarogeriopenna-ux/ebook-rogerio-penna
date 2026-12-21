@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /guias/
+Disallow: /upsell/
+Disallow: /obrigado/
+
+Sitemap: https://ebookrogeriopenna.com.br/sitemap.xml
