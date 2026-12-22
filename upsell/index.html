@@ -67,6 +67,15 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);font-size:13.5px;col
  .offer{padding:48px 48px}
 }
 </style>
+<!-- Meta Pixel Code -->
+<!-- Pixel ID: único ponto de troca em /meta-pixel.js (PENNA_META_PIXEL_ID). PageView sai de /lp-capi-snippet.js com eventID. -->
+<script src="/meta-pixel.js"></script>
+<!-- Fallback sem JavaScript. Ao trocar o Pixel, manter este id igual a PENNA_META_PIXEL_ID em /meta-pixel.js -->
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1337487156833971&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/lp-capi-snippet.js"></script>
 </head>
 <body>
 
@@ -141,6 +150,20 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);font-size:13.5px;col
   <p style="margin-top:8px">Este material é educativo e não promete resultados de faturamento. Os resultados dependem da execução de cada profissional.</p>
  </div>
 </footer>
+<script>
+(function () {
+  var trigger = document.getElementById('kiwify-upsell-trigger-23scIs5');
+  if (!trigger) return;
+  trigger.addEventListener('click', function () {
+    var payload = { value: 297, currency: 'BRL', content_name: 'Coleção de 5 Aulas em Vídeo Clínica Rica' };
+    if (typeof pennaTrack === 'function') {
+      pennaTrack('InitiateCheckout', payload);
+    } else if (typeof fbq === 'function') {
+      fbq('track', 'InitiateCheckout', payload);
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
