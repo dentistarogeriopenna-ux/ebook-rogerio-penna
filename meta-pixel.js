@@ -1,10 +1,11 @@
 /*!
  * Meta Pixel — ponto único de configuração do site.
  *
- * TROQUE SOMENTE o valor de PENNA_META_PIXEL_ID quando o Pixel novo
- * "PENNA Education" for criado no Business Manager.
+ * Pixel atual: PENNA Education
+ * ID: 1260712746787206
  *
- * ID atual (legado): 1337487156833971
+ * Para trocar o Pixel, altere somente PENNA_META_PIXEL_ID abaixo
+ * e o id= dos blocos <noscript>.
  *
  * Este arquivo carrega o Pixel e faz fbq('init').
  * Ele NÃO dispara PageView: nas páginas com /lp-capi-snippet.js o PageView
@@ -17,7 +18,7 @@
 (function (w, d) {
   "use strict";
 
-  var PENNA_META_PIXEL_ID = "1337487156833971";
+  var PENNA_META_PIXEL_ID = "1260712746787206";
   w.PENNA_META_PIXEL_ID = PENNA_META_PIXEL_ID;
 
   if (!w.fbq) {
