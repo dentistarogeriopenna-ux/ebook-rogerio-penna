@@ -1,6 +1,6 @@
 /*!
  * lp-capi-snippet.js — Pixel (browser) + CAPI (server-side) com o MESMO event_id (deduplicação na Meta).
- * Uso futuro em https://ebookrogeriopenna.com.br (ainda NÃO instalado em nenhuma página).
+ * Instalado em https://ebookrogeriopenna.com.br/ e https://ebookrogeriopenna.com.br/upsell/.
  *
  * Pré-requisitos: o Pixel da Meta (fbq) já carregado na página e o endpoint
  * POST /api/capi/event publicado no Worker penna-warroom-api com META_PIXEL_ID + META_CAPI_ACCESS_TOKEN.
