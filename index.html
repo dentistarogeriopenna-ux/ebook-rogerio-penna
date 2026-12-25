@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-penna-lang="pt" data-penna-vc="1" data-penna-content-name="Técnica sozinha não enche agenda" data-penna-content-category="ebook" data-penna-currency="BRL" data-penna-value="47">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,7 +75,7 @@
     },
     {
       "@type": "Question",
-      "name": "Sou especialista com muitos anos de consultório. Serve para mim?",
+      "name": "Tenho muitos anos de consultório. Serve para mim?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Sim. O livro é para quem é bom de técnica e nunca aprendeu posicionamento, independentemente do tempo de profissão."
@@ -270,18 +270,8 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);font-size:13.5px;co
  .sticky.is-visible{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition:opacity .35s ease,transform .35s ease,visibility 0s}
 }
 </style>
-<!-- Meta Pixel Code -->
-<!-- Pixel ID: único ponto de troca em /meta-pixel.js (PENNA_META_PIXEL_ID). PageView sai de /lp-capi-snippet.js com eventID. -->
-<script src="/meta-pixel.js"></script>
-<script>
-if (typeof fbq === 'function') fbq('track', 'ViewContent');
-</script>
-<!-- Fallback sem JavaScript. Ao trocar o Pixel, manter este id igual a PENNA_META_PIXEL_ID em /meta-pixel.js -->
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-<script src="/lp-capi-snippet.js"></script>
+<!-- Consentimento de cookies (opt-in) + Pixel 1260712746787206 somente após aceite -->
+<script src="/assets/consent-pixel.js" defer ></script>
 </head>
 <body>
 
@@ -404,7 +394,7 @@ src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
    <div class="card">
     <h3 style="margin-bottom:14px">É para você que:</h3>
     <ul class="clean">
-     <li>É dentista, em qualquer fase da carreira, recém-formado ou especialista com décadas de experiência.</li>
+     <li>É dentista, em qualquer fase da carreira, recém-formado ou com décadas de experiência.</li>
      <li>Se considera “cru no digital” e quer começar do jeito certo, com elegância e ética.</li>
      <li>Quer ser procurado pelo valor do seu trabalho, não apenas pelo preço.</li>
     </ul>
@@ -496,7 +486,7 @@ src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
   <div class="eyebrow">Dúvidas frequentes</div>
   <h2>Perguntas e respostas</h2>
   <details><summary>Serve para quem nunca mexeu no Instagram?</summary><p>Sim. O Capítulo 4, Presença Digital do Zero, começa do zero: conta profissional, nome, foto, bio, destaques e os primeiros posts.</p></details>
-  <details><summary>Sou especialista com muitos anos de consultório. Serve para mim?</summary><p>Sim. O livro é para quem é bom de técnica e nunca aprendeu posicionamento, independentemente do tempo de profissão.</p></details>
+  <details><summary>Tenho muitos anos de consultório. Serve para mim?</summary><p>Sim. O livro é para quem é bom de técnica e nunca aprendeu posicionamento, independentemente do tempo de profissão.</p></details>
   <details><summary>Acabei de me formar. Serve para mim?</summary><p>Sim. Quanto antes você entende posicionamento, menos tempo perde competindo só por preço.</p></details>
   <details><summary>Preciso aparecer em vídeo?</summary><p>O Capítulo 4 traz um roteiro de 30 segundos para gravar sem travar, com gancho, contexto, conteúdo e convite. O livro também mostra outros caminhos de presença digital, como a bio, o Google e o WhatsApp Business.</p></details>
   <details><summary>O conteúdo respeita as regras de publicidade do CFO?</summary><p>Sim. O livro orienta o posicionamento dentro do Código de Ética Odontológica e das normas de publicidade do CFO, e lembra esses cuidados ao longo dos capítulos.</p></details>
@@ -525,7 +515,13 @@ src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
   <p style="margin-top:8px">Este material é educativo e não promete resultados de faturamento. Os resultados dependem da execução de cada profissional.</p>
   <p style="margin-top:8px"><a href="/guias/" style="color:var(--gold2)">Guias</a></p>
  </div>
-</footer>
+  <nav class="penna-legal-links" aria-label="Links legais / Legal">
+   <a href="/privacidade">Privacidade (PT-BR)</a>
+   <a href="/privacy">Privacy Policy (EN)</a>
+   <a href="/terms">Terms &amp; Refunds (EN)</a>
+   <button type="button" data-penna-cookie-prefs>Preferências de cookies</button>
+  </nav>
+ </footer>
 
 <div class="sticky">
  <div class="p">R$ 47</div>
@@ -556,11 +552,7 @@ src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
     var href = link.href || '';
     if (href.indexOf(CHECKOUT) === -1) return;
     forwardUtms(link);
-    if (typeof pennaTrack === 'function') {
-      pennaTrack('InitiateCheckout', { value: 47, currency: 'BRL', content_name: 'Ebook Técnica sozinha não enche agenda' });
-    } else if (typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', { value: 47, currency: 'BRL', content_name: 'Ebook Técnica sozinha não enche agenda' });
-    }
+    /* InitiateCheckout agora é disparado por /assets/consent-pixel.js, com eventID e somente após consentimento. */
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (link.target && link.target !== '_self') return;

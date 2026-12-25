@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-penna-lang="pt" data-penna-content-name="Coleção de 5 Aulas em Vídeo Clínica Rica" data-penna-content-category="upsell" data-penna-currency="BRL" data-penna-value="297">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,15 +67,8 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);font-size:13.5px;col
  .offer{padding:48px 48px}
 }
 </style>
-<!-- Meta Pixel Code -->
-<!-- Pixel ID: único ponto de troca em /meta-pixel.js (PENNA_META_PIXEL_ID). PageView sai de /lp-capi-snippet.js com eventID. -->
-<script src="/meta-pixel.js"></script>
-<!-- Fallback sem JavaScript. Ao trocar o Pixel, manter este id igual a PENNA_META_PIXEL_ID em /meta-pixel.js -->
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-<script src="/lp-capi-snippet.js"></script>
+<!-- Consentimento de cookies (opt-in) + Pixel 1260712746787206 somente após aceite -->
+<script src="/assets/consent-pixel.js" defer ></script>
 </head>
 <body>
 
@@ -149,18 +142,20 @@ src="https://www.facebook.com/tr?id=1260712746787206&ev=PageView&noscript=1"
   <p>© Dr. Rogério Penna · @drrogeriopenna · @rogeriopennaeducacional</p>
   <p style="margin-top:8px">Este material é educativo e não promete resultados de faturamento. Os resultados dependem da execução de cada profissional.</p>
  </div>
-</footer>
+  <nav class="penna-legal-links" aria-label="Links legais / Legal">
+   <a href="/privacidade">Privacidade (PT-BR)</a>
+   <a href="/privacy">Privacy Policy (EN)</a>
+   <a href="/terms">Terms &amp; Refunds (EN)</a>
+   <button type="button" data-penna-cookie-prefs>Preferências de cookies</button>
+  </nav>
+ </footer>
 <script>
 (function () {
   var trigger = document.getElementById('kiwify-upsell-trigger-23scIs5');
   if (!trigger) return;
   trigger.addEventListener('click', function () {
     var payload = { value: 297, currency: 'BRL', content_name: 'Coleção de 5 Aulas em Vídeo Clínica Rica' };
-    if (typeof pennaTrack === 'function') {
-      pennaTrack('InitiateCheckout', payload);
-    } else if (typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', payload);
-    }
+    /* InitiateCheckout agora é disparado por /assets/consent-pixel.js, com eventID e somente após consentimento. */
   });
 })();
 </script>

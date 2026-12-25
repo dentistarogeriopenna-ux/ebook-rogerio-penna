@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-penna-lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -175,6 +175,8 @@ footer a{color:var(--muted)}
 footer p+p{margin-top:8px}
 @media(min-width:820px){body{font-size:18px}main{padding:64px 0 92px}.gcards{grid-template-columns:1fr}}
 </style>
+<!-- Consentimento de cookies (opt-in) + Pixel 1260712746787206 somente após aceite -->
+<script src="/assets/consent-pixel.js" defer ></script>
 </head>
 <body>
 <header class="top">
@@ -272,7 +274,13 @@ footer p+p{margin-top:8px}
   <p><a href="/">Início</a> · <a href="/guias/">Guias</a></p>
   <p>Este material é educativo e não promete resultados de faturamento. Os resultados dependem da execução de cada profissional.</p>
  </div>
-</footer>
+  <nav class="penna-legal-links" aria-label="Links legais / Legal">
+   <a href="/privacidade">Privacidade (PT-BR)</a>
+   <a href="/privacy">Privacy Policy (EN)</a>
+   <a href="/terms">Terms &amp; Refunds (EN)</a>
+   <button type="button" data-penna-cookie-prefs>Preferências de cookies</button>
+  </nav>
+ </footer>
 <script>
 (function () {
   var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'msclkid', 'ttclid', 'src', 'sck'];
@@ -298,9 +306,7 @@ footer p+p{margin-top:8px}
     var href = link.href || '';
     if (href.indexOf(CHECKOUT) === -1) return;
     forwardUtms(link);
-    if (typeof fbq === 'function') {
-      fbq('track', 'InitiateCheckout', { value: 47, currency: 'BRL' });
-    }
+    /* InitiateCheckout agora é disparado por /assets/consent-pixel.js, com eventID e somente após consentimento. */
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (link.target && link.target !== '_self') return;
