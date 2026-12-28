@@ -1,14 +1,16 @@
 /*!
- * /assets/consent-pixel.js — Consentimento de cookies (opt-in real, padrão UE/UK/LSSI) + Meta Pixel + preparação CAPI.
+ * /assets/consent-pixel.js — Consentimento de cookies + Meta Pixel + preparação CAPI.
  *
  * Regras:
- *  - Antes do consentimento explícito ("Aceitar" / "Accept all" / "Aceptar todo"), o script da Meta
- *    (connect.facebook.net/fbevents.js) NÃO é carregado e nenhum evento é enviado.
+ *  - Brasil / rotas fora de /en/ e /es/ (LGPD): o Pixel 1260712746787206 dispara PageView,
+ *    ViewContent e InitiateCheckout imediatamente no carregamento. O aviso permanece visível
+ *    com opção de recusar/revogar. Se o visitante recusar, o Pixel é desligado.
+ *  - /en/ e /es/ (GDPR / LSSI): opt-in estrito. Antes de "Accept all" / "Aceptar todo",
+ *    o script da Meta (connect.facebook.net/fbevents.js) NÃO é carregado e nenhum evento é enviado.
  *  - A escolha fica em localStorage (penna_cookie_consent_v1) com versão e data/hora.
- *  - Com consentimento de marketing: carrega o Pixel limpo 1260712746787206, dispara PageView e,
- *    nas páginas de venda, ViewContent — ambos com eventID para deduplicação navegador <-> CAPI.
- *  - Clique em botão de checkout: InitiateCheckout com eventID ic_<ts>_<rand>.
+ *  - Clique em checkout: InitiateCheckout com eventID ic_<ts>_<rand>.
  *  - Páginas de obrigado: Purchase com eventID pur_<ts>_<rand> (uma vez por sessão).
+ *  - UTMs, fbclid, sck e src da URL são anexados a todo link pay.kiwify.com.br / pay.kiwify.com / pay.hotmart.com.
  *  - window.PENNA_CAPI: camada configurável. O endpoint fica DESATIVADO por padrão
  *    (window.PENNA_CAPI_ENDPOINT vazio). Quando um Worker/Hotmart CAPI for publicado, basta definir
  *    window.PENNA_CAPI_ENDPOINT antes deste script: os eventos saem com o MESMO event_id do Pixel.
@@ -28,12 +30,19 @@
   var lang = (html.getAttribute("data-penna-lang") || (html.lang || "pt").slice(0, 2)).toLowerCase();
   if (lang !== "en" && lang !== "es") lang = "pt";
 
+  var path = (w.location.pathname || "/").toLowerCase();
+  var isStrictEU = lang === "en" || lang === "es" ||
+    path === "/en" || path.indexOf("/en/") === 0 ||
+    path === "/es" || path.indexOf("/es/") === 0;
+
+  var CHECKOUT_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "sck", "src"];
+
   var T = {
     pt: {
       title: "Cookies e privacidade",
-      text: "Usamos cookies necessários para o site funcionar. Com a sua autorização, também usamos o Pixel da Meta para medir visitas e melhorar nossos anúncios. Você pode aceitar, recusar ou mudar sua escolha quando quiser.",
-      accept: "Aceitar todos",
-      reject: "Rejeitar não essenciais",
+      text: "Usamos cookies necessários para o site funcionar. Nas páginas em português, o Pixel da Meta já está ativo para medir visitas e melhorar nossos anúncios. Você pode recusar os cookies não essenciais ou mudar sua escolha quando quiser.",
+      accept: "Continuar",
+      reject: "Recusar e revogar",
       prefs: "Preferências de cookies",
       more: "Política de Privacidade",
       moreHref: "/privacidade",
@@ -76,9 +85,10 @@
     try { w.localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) {}
     return o;
   }
-  function hasMarketing() {
+  function canTrackMarketing() {
     var c = readConsent();
-    return !!(c && c.marketing === true);
+    if (c) return c.marketing === true;
+    return !isStrictEU;
   }
 
   /* ---------- utilidades ---------- */
@@ -126,7 +136,6 @@
     return o;
   }
   function externalId() {
-    // Identificador anônimo próprio, criado só depois do consentimento, para correspondência CAPI.
     try {
       var k = "penna_external_id";
       var v = w.localStorage.getItem(k);
@@ -138,7 +147,7 @@
   /* ---------- Pixel ---------- */
   var pixelReady = false;
   function loadPixel() {
-    if (pixelReady || !hasMarketing()) return;
+    if (pixelReady || !canTrackMarketing()) return;
     pixelReady = true;
     if (!w.fbq) {
       var n = (w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
@@ -171,11 +180,11 @@
     viewContentEventId: eventId("vc"),
     lastInitiateCheckoutEventId: null,
     lastPurchaseEventId: null,
-    hasMarketingConsent: hasMarketing,
-    getIds: function () { return { fbp: cookie("_fbp"), fbc: fbc(), external_id: hasMarketing() ? externalId() : undefined }; },
+    hasMarketingConsent: canTrackMarketing,
+    getIds: function () { return { fbp: cookie("_fbp"), fbc: fbc(), external_id: canTrackMarketing() ? externalId() : undefined }; },
     newEventId: eventId,
     _send: function (eventName, id, customData) {
-      if (!this.endpoint || !hasMarketing()) return false;
+      if (!this.endpoint || !canTrackMarketing()) return false;
       var ids = this.getIds();
       var payload = {
         event_name: eventName,
@@ -194,7 +203,7 @@
       return true;
     },
     track: function (eventName, customData, id) {
-      if (!hasMarketing()) return null;
+      if (!canTrackMarketing()) return null;
       var prefix = { InitiateCheckout: "ic", Purchase: "pur", ViewContent: "vc", PageView: "pv", Lead: "lead" }[eventName] || "ev";
       var eid = id || eventId(prefix);
       try { if (typeof w.fbq === "function") w.fbq("track", eventName, customData || {}, { eventID: eid }); } catch (e) {}
@@ -222,7 +231,6 @@
     }
   };
   w.PENNA_CAPI = capi;
-  // Compatibilidade com o código antigo das páginas (pennaTrack), agora sempre condicionado ao consentimento.
   w.pennaTrack = function (name, data) { return capi.track(name, data); };
 
   function firePurchase() {
@@ -232,20 +240,42 @@
     if (id) { try { w.sessionStorage.setItem(key, id); } catch (e) {} }
   }
 
-  /* ---------- cliques de checkout ---------- */
+  /* ---------- checkout: UTMs + fbclid ---------- */
+  function isCheckoutHref(href) {
+    return /pay\.kiwify\.com|kiwify\.com\.br\/|pay\.hotmart\.com|hotmart\.com/i.test(href || "");
+  }
+  function decorateAnchor(a) {
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!isCheckoutHref(href) && !(a.href && isCheckoutHref(a.href))) return;
+    try {
+      var incoming = new URLSearchParams(w.location.search);
+      var u = new URL(a.href, w.location.href);
+      CHECKOUT_PARAMS.forEach(function (k) {
+        var v = incoming.get(k);
+        if (v && !u.searchParams.has(k)) u.searchParams.set(k, v);
+      });
+      a.href = u.toString();
+    } catch (e) {}
+  }
+  function decorateCheckoutLinks() {
+    var list = d.querySelectorAll("a[href*='pay.kiwify.com'], a[href*='pay.hotmart.com'], a[href*='hotmart.com'], a[data-penna-checkout]");
+    for (var i = 0; i < list.length; i++) decorateAnchor(list[i]);
+  }
   function isCheckoutLink(a) {
     if (!a) return false;
     if (a.hasAttribute("data-penna-checkout")) return true;
-    var href = a.getAttribute("href") || "";
-    return /pay\.kiwify\.com|kiwify\.com\.br\/|hotmart\.com|pay\.hotmart/i.test(href);
+    var href = a.getAttribute("href") || a.href || "";
+    return isCheckoutHref(href);
   }
   function onClick(ev) {
     var node = ev.target;
     var el = node && node.closest ? node.closest("a,button") : null;
     if (!el) return;
     if (el.id === "kiwify-upsell-trigger-23scIs5" || isCheckoutLink(el)) {
+      if (el.tagName === "A") decorateAnchor(el);
       var extra = null;
-      if (el.id === "kiwify-upsell-trigger-23scIs5") extra = { value: 297, currency: "BRL", content_name: "Coleção de 5 Aulas em Vídeo Clínica Rica" };
+      if (el.id === "kiwify-upsell-trigger-23scIs5") extra = { value: 297, currency: "BRL", content_name: "Coleção Executiva · 5 Aulas Clínica Rica" };
       capi.initiateCheckout(extra);
       // Botões da /es/ marcados com data-penna-checkout e destino configurado no <html>.
       if (el.hasAttribute("data-penna-checkout")) {
@@ -254,16 +284,26 @@
           try {
             var url = new URL(dest, w.location.href);
             var incoming = new URLSearchParams(w.location.search);
-            ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"].forEach(function (k) {
+            CHECKOUT_PARAMS.forEach(function (k) {
               var v = incoming.get(k);
-              if (v) url.searchParams.set(k, v);
+              if (v && !url.searchParams.has(k)) url.searchParams.set(k, v);
             });
             if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
             ev.preventDefault();
             var next = url.toString();
             w.setTimeout(function () { w.location.assign(next); }, 300);
           } catch (e) {}
+          return;
         }
+      }
+      // Links reais de checkout: pequena espera para o InitiateCheckout sair antes da navegação.
+      if (el.tagName === "A" && isCheckoutHref(el.href || el.getAttribute("href") || "")) {
+        if (ev.defaultPrevented || ev.button !== 0) return;
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        if (el.target && el.target !== "_self") return;
+        ev.preventDefault();
+        var destHref = el.href;
+        w.setTimeout(function () { w.location.assign(destHref); }, 300);
       }
     }
   }
@@ -320,11 +360,10 @@
     loadPixel();
   }
   function reject() {
-    var was = hasMarketing();
+    var was = canTrackMarketing();
     writeConsent(false);
     hideBanner();
     if (was && pixelReady) {
-      // Revoga: remove cookies de marketing da Meta gravados neste domínio e recarrega sem o Pixel.
       ["_fbp", "_fbc"].forEach(function (n) {
         var host = w.location.hostname;
         var parts = host.split(".");
@@ -346,13 +385,19 @@
 
   function start() {
     wirePrefs();
+    decorateCheckoutLinks();
     d.addEventListener("click", onClick, true);
     var c = readConsent();
-    if (!c) showBanner(false);
-    else if (c.marketing) loadPixel();
+    if (!isStrictEU) {
+      if (!c || c.marketing) loadPixel();
+      if (!c) showBanner(false);
+    } else {
+      if (!c) showBanner(false);
+      else if (c.marketing) loadPixel();
+    }
   }
 
-  w.PENNA_CONSENT = { open: openPrefs, accept: accept, reject: reject, read: readConsent, key: STORE_KEY };
+  w.PENNA_CONSENT = { open: openPrefs, accept: accept, reject: reject, read: readConsent, key: STORE_KEY, isStrictEU: isStrictEU };
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start);
   else start();
